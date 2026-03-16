@@ -1,0 +1,677 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700&family=Sora:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Command Center — Light */
+    --background: 0.97 0.008 220;
+    --foreground: 0.15 0.03 220;
+
+    --card: 1.0 0.004 220;
+    --card-foreground: 0.15 0.03 220;
+
+    --popover: 1.0 0.004 220;
+    --popover-foreground: 0.15 0.03 220;
+
+    --primary: 0.55 0.18 195;
+    --primary-foreground: 0.98 0.005 195;
+
+    --secondary: 0.92 0.02 220;
+    --secondary-foreground: 0.25 0.03 220;
+
+    --muted: 0.93 0.015 220;
+    --muted-foreground: 0.52 0.03 220;
+
+    --accent: 0.68 0.16 195;
+    --accent-foreground: 0.1 0.02 220;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.87 0.02 220;
+    --input: 0.87 0.02 220;
+    --ring: 0.55 0.18 195;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0.12 0.04 225;
+    --sidebar-foreground: 0.92 0.015 195;
+    --sidebar-primary: 0.62 0.18 195;
+    --sidebar-primary-foreground: 0.1 0.02 220;
+    --sidebar-accent: 0.2 0.05 225;
+    --sidebar-accent-foreground: 0.95 0.01 195;
+    --sidebar-border: 0.22 0.05 225;
+    --sidebar-ring: 0.62 0.18 195;
+
+    --chart-1: 0.55 0.18 195;
+    --chart-2: 0.68 0.16 160;
+    --chart-3: 0.65 0.18 280;
+    --chart-4: 0.7 0.16 25;
+    --chart-5: 0.62 0.15 55;
+  }
+
+  .dark {
+    /* Command Center — Dark */
+    --background: 0.1 0.04 240;
+    --foreground: 0.94 0.012 195;
+
+    --card: 0.14 0.05 235;
+    --card-foreground: 0.94 0.012 195;
+
+    --popover: 0.14 0.05 235;
+    --popover-foreground: 0.94 0.012 195;
+
+    --primary: 0.68 0.2 195;
+    --primary-foreground: 0.1 0.03 220;
+
+    --secondary: 0.2 0.05 235;
+    --secondary-foreground: 0.88 0.015 195;
+
+    --muted: 0.18 0.04 235;
+    --muted-foreground: 0.6 0.04 195;
+
+    --accent: 0.68 0.2 195;
+    --accent-foreground: 0.1 0.03 220;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.22 0.05 235;
+    --input: 0.22 0.05 235;
+    --ring: 0.68 0.2 195;
+
+    --sidebar-background: 0.08 0.04 240;
+    --sidebar-foreground: 0.9 0.015 195;
+    --sidebar-primary: 0.68 0.2 195;
+    --sidebar-primary-foreground: 0.1 0.03 220;
+    --sidebar-accent: 0.15 0.05 238;
+    --sidebar-accent-foreground: 0.92 0.01 195;
+    --sidebar-border: 0.18 0.05 238;
+    --sidebar-ring: 0.68 0.2 195;
+
+    --chart-1: 0.68 0.2 195;
+    --chart-2: 0.72 0.18 160;
+    --chart-3: 0.68 0.18 280;
+    --chart-4: 0.7 0.18 25;
+    --chart-5: 0.65 0.16 55;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    background: transparent;
+    font-family: "Sora", system-ui, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-family: "Sora", system-ui, sans-serif;
+    font-weight: 600;
+  }
+}
+
+/* ─── Aurora Animated Background ─── */
+@keyframes aurora-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 100%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes orb-float-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.35;
+  }
+  33% {
+    transform: translate(80px, -60px) scale(1.15);
+    opacity: 0.5;
+  }
+  66% {
+    transform: translate(-40px, 80px) scale(0.9);
+    opacity: 0.3;
+  }
+}
+
+@keyframes orb-float-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1.1);
+    opacity: 0.3;
+  }
+  40% {
+    transform: translate(-100px, 60px) scale(0.85);
+    opacity: 0.45;
+  }
+  80% {
+    transform: translate(60px, -80px) scale(1.2);
+    opacity: 0.25;
+  }
+}
+
+@keyframes orb-float-3 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(0.95);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(70px, 50px) scale(1.1);
+    opacity: 0.4;
+  }
+}
+
+@keyframes particle-drift {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes grid-pulse {
+  0%,
+  100% {
+    opacity: 0.03;
+  }
+  50% {
+    opacity: 0.07;
+  }
+}
+
+.aurora-bg {
+  position: relative;
+  background: #050d1a;
+  overflow: hidden;
+}
+
+.aurora-bg::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(
+      ellipse 80% 60% at 20% 30%,
+      oklch(0.45 0.22 195 / 0.55) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 80% at 80% 20%,
+      oklch(0.35 0.18 270 / 0.45) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 70% 50% at 60% 80%,
+      oklch(0.3 0.2 220 / 0.5) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 90% 40% at 10% 80%,
+      oklch(0.4 0.15 160 / 0.35) 0%,
+      transparent 55%
+    );
+  background-size: 400% 400%;
+  animation: aurora-shift 18s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* Floating orbs */
+.aurora-bg .orb-1,
+.aurora-bg .orb-2,
+.aurora-bg .orb-3 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aurora-bg .orb-1 {
+  width: 500px;
+  height: 500px;
+  top: -100px;
+  left: -100px;
+  background: oklch(0.5 0.25 195 / 0.25);
+  animation: orb-float-1 22s ease-in-out infinite;
+}
+
+.aurora-bg .orb-2 {
+  width: 600px;
+  height: 400px;
+  bottom: -150px;
+  right: -100px;
+  background: oklch(0.38 0.2 270 / 0.22);
+  animation: orb-float-2 28s ease-in-out infinite;
+}
+
+.aurora-bg .orb-3 {
+  width: 350px;
+  height: 350px;
+  top: 40%;
+  left: 40%;
+  background: oklch(0.45 0.18 160 / 0.18);
+  animation: orb-float-3 16s ease-in-out infinite;
+}
+
+/* Grid overlay */
+.aurora-bg .grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      oklch(0.68 0.2 195 / 0.06) 1px,
+      transparent 1px
+    ), linear-gradient(90deg, oklch(0.68 0.2 195 / 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-pulse 6s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* Particles */
+.aurora-bg .particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-bg .particle {
+  position: absolute;
+  bottom: -10px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: oklch(0.8 0.18 195 / 0.7);
+  animation: particle-drift linear infinite;
+}
+
+.aurora-bg .particle:nth-child(1) {
+  left: 5%;
+  animation-duration: 14s;
+  animation-delay: 0s;
+  width: 3px;
+  height: 3px;
+}
+.aurora-bg .particle:nth-child(2) {
+  left: 12%;
+  animation-duration: 18s;
+  animation-delay: 2s;
+}
+.aurora-bg .particle:nth-child(3) {
+  left: 20%;
+  animation-duration: 12s;
+  animation-delay: 5s;
+  width: 3px;
+  height: 3px;
+  background: oklch(0.75 0.18 270 / 0.6);
+}
+.aurora-bg .particle:nth-child(4) {
+  left: 30%;
+  animation-duration: 20s;
+  animation-delay: 1s;
+}
+.aurora-bg .particle:nth-child(5) {
+  left: 40%;
+  animation-duration: 16s;
+  animation-delay: 7s;
+  width: 3px;
+  height: 3px;
+  background: oklch(0.75 0.15 160 / 0.55);
+}
+.aurora-bg .particle:nth-child(6) {
+  left: 52%;
+  animation-duration: 22s;
+  animation-delay: 3s;
+}
+.aurora-bg .particle:nth-child(7) {
+  left: 63%;
+  animation-duration: 15s;
+  animation-delay: 9s;
+  width: 3px;
+  height: 3px;
+}
+.aurora-bg .particle:nth-child(8) {
+  left: 72%;
+  animation-duration: 19s;
+  animation-delay: 0.5s;
+  background: oklch(0.75 0.18 270 / 0.6);
+}
+.aurora-bg .particle:nth-child(9) {
+  left: 82%;
+  animation-duration: 13s;
+  animation-delay: 6s;
+  width: 3px;
+  height: 3px;
+}
+.aurora-bg .particle:nth-child(10) {
+  left: 90%;
+  animation-duration: 17s;
+  animation-delay: 4s;
+}
+.aurora-bg .particle:nth-child(11) {
+  left: 25%;
+  animation-duration: 21s;
+  animation-delay: 8s;
+  background: oklch(0.75 0.15 160 / 0.55);
+}
+.aurora-bg .particle:nth-child(12) {
+  left: 48%;
+  animation-duration: 11s;
+  animation-delay: 1.5s;
+  width: 3px;
+  height: 3px;
+}
+
+/* All content above the animated layers */
+.aurora-bg
+  > *:not(.orb-1):not(.orb-2):not(.orb-3):not(.grid-overlay):not(.particles) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass morphism layers */
+.glass-sidebar {
+  background: oklch(0.1 0.06 238 / 0.75) !important;
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-right: 1px solid oklch(0.68 0.2 195 / 0.15) !important;
+}
+
+.glass-header {
+  background: oklch(0.1 0.05 238 / 0.65) !important;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid oklch(0.68 0.2 195 / 0.12) !important;
+}
+
+.glass-footer {
+  background: oklch(0.1 0.05 238 / 0.7) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid oklch(0.68 0.2 195 / 0.12) !important;
+}
+
+.glass-main {
+  background: transparent !important;
+}
+
+@layer components {
+  /* Stat Cards */
+  .stat-card {
+    @apply border rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow duration-200;
+    background: oklch(0.14 0.05 235 / 0.65);
+    backdrop-filter: blur(12px);
+    border-color: oklch(0.68 0.2 195 / 0.18);
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold text-foreground tracking-tight;
+  }
+
+  .stat-label {
+    @apply text-sm font-medium text-muted-foreground uppercase tracking-wide mt-1;
+  }
+
+  .stat-change {
+    @apply text-xs font-semibold mt-2 flex items-center gap-1;
+  }
+
+  .stat-change.positive {
+    @apply text-emerald-400;
+  }
+
+  .stat-change.negative {
+    @apply text-destructive;
+  }
+
+  /* Status Badges */
+  .badge-safe {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-900/40 text-emerald-300;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-900/40 text-amber-300;
+  }
+
+  .badge-alert {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-900/40 text-orange-300;
+  }
+
+  .badge-critical {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-900/40 text-red-300;
+  }
+
+  /* Status dot indicators */
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full mr-1.5;
+  }
+
+  .status-dot.safe {
+    @apply bg-emerald-400;
+  }
+  .status-dot.warning {
+    @apply bg-amber-400;
+  }
+  .status-dot.alert {
+    @apply bg-orange-400;
+  }
+  .status-dot.critical {
+    @apply bg-red-400;
+  }
+
+  /* Nav Items */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer;
+    color: oklch(0.82 0.06 195);
+  }
+
+  .nav-item:hover {
+    background: oklch(0.68 0.2 195 / 0.12);
+    color: oklch(0.92 0.12 195);
+  }
+
+  .nav-item.active {
+    background: oklch(0.68 0.2 195 / 0.2);
+    color: oklch(0.95 0.15 195);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px oklch(0.68 0.2 195 / 0.3);
+  }
+
+  /* Section Headers */
+  .section-header {
+    @apply text-xl font-bold text-foreground mb-1;
+  }
+
+  .section-subheader {
+    @apply text-sm text-muted-foreground mb-6;
+  }
+
+  /* Page Container */
+  .page-container {
+    @apply p-6 max-w-7xl mx-auto;
+  }
+
+  /* Card with hover */
+  .card-hover {
+    @apply border rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200;
+    background: oklch(0.14 0.05 235 / 0.6);
+    backdrop-filter: blur(12px);
+    border-color: oklch(0.68 0.2 195 / 0.15);
+  }
+
+  /* Action Button */
+  .action-btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-150 cursor-pointer;
+  }
+
+  .action-btn-primary {
+    @apply action-btn bg-primary text-primary-foreground hover:opacity-90 active:scale-95;
+  }
+
+  .action-btn-secondary {
+    @apply action-btn bg-secondary text-secondary-foreground hover:bg-muted active:scale-95;
+  }
+
+  /* Table styles */
+  .data-table {
+    @apply w-full text-sm;
+  }
+
+  .data-table th {
+    @apply text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider py-3 px-4 border-b;
+    border-color: oklch(0.68 0.2 195 / 0.15);
+    background: oklch(0.12 0.04 238 / 0.5);
+  }
+
+  .data-table td {
+    @apply py-3 px-4 border-b text-foreground;
+    border-color: oklch(0.68 0.2 195 / 0.08);
+  }
+
+  .data-table tr:hover td {
+    background: oklch(0.68 0.2 195 / 0.06);
+  }
+
+  /* Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: oklch(0.68 0.2 195 / 0.3);
+    border-radius: 9999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.68 0.2 195 / 0.5);
+  }
+
+  /* Pulse animation for live indicators */
+  .live-dot {
+    @apply inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse;
+  }
+
+  /* Glass card effect */
+  .glass-card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: oklch(0.14 0.05 235 / 0.6);
+    border: 1px solid oklch(0.68 0.2 195 / 0.15);
+    border-radius: 0.75rem;
+  }
+}
+
+@layer utilities {
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.75 0.2 195),
+      oklch(0.75 0.18 160)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    @apply transition-all duration-200 ease-in-out;
+  }
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 oklch(0.55 0.22 25 / 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px oklch(0.55 0.22 25 / 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 oklch(0.55 0.22 25 / 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s ease-out forwards;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
